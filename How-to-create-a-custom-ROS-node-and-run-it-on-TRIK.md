@@ -2,7 +2,7 @@ This document was written in anticipation that you have installed [trikSDK](http
 
 First of all, before creating custom nodes you should read [Beginner Level tutorials](http://wiki.ros.org/ROS/Tutorials) from Core ROS Tutorials. We support catkin building tool in the project.
 
-Then, open /opt/ros/indigo/share/ros/rostoolchain.cmake (create this file if it doesn`t exist) and replace it`s content with following lines:
+Then, open /opt/ros/indigo/share/ros/rostoolchain.cmake (create this file if it doesnt exist) and replace it`s content with following lines:
 
     set(CMAKE_CROSSCOMPILING true)
     set(CMAKE_SYSTEM_NAME Linux)
