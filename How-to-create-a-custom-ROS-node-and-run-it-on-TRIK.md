@@ -2,7 +2,7 @@ This document was written in anticipation that you have installed [trikSDK](http
 
 First of all, before creating custom nodes you should read [Beginner Level tutorials](http://wiki.ros.org/ROS/Tutorials) from Core ROS Tutorials. We support catkin building tool in the project.
 
-Then, open /opt/ros/indigo/share/ros/rostoolchain.cmake and replace it`s content with following lines:
+Then, open /opt/ros/indigo/share/ros/rostoolchain.cmake (create this file if it doesn`t exist) and replace it`s content with following lines:
 
     set(CMAKE_CROSSCOMPILING true)
     set(CMAKE_SYSTEM_NAME Linux)
@@ -18,7 +18,7 @@ Then, open /opt/ros/indigo/share/ros/rostoolchain.cmake and replace it`s content
     set(PYTHON_EXECUTABLE /usr/bin/python)
     set(LD_LIBRARY_PATH /opt/trik-sdk/sysroots/arm926ejste-oe-linux-gnueabi/opt/ros/indigo/lib)
     set(ROS_PACKAGE_PATH /opt/trik-sdk/sysroots/arm926ejste-oe-linux-gnueabi/opt/ros/indigo/share)
-    set(PATH /opt/trik-sdk/sysroots/arm926ejste-oe-linux-gnueabi/opt/ros/indigo/bin:${PATH})```
+    set(PATH /opt/trik-sdk/sysroots/arm926ejste-oe-linux-gnueabi/opt/ros/indigo/bin:${PATH})
 
 Next, as cross commpiler looks for libraries in /home/builder/trik-distro/build/tmp-eglibc/sysroots/trikboard, you should create following nested folders and link two folders by these commands:
 
@@ -28,6 +28,6 @@ Next, as cross commpiler looks for libraries in /home/builder/trik-distro/build/
 To build a node for TRIK you need to use following command being in a project directory:
 `catkin_make -DCMAKE_TOOLCHAIN_FILE=/opt/ros/indigo/share/ros/rostoolchain.cmake`
 
-Example of ROS nodes working on TRIK is located on ros_node_example branch. Having cloned this branch, place ros_node_example folder at <your_path_to_trikRuntime>/trikRuntime/tests/ so the project could link with trikRuntime libs. TrikRuntime should be [built for ARM](https://github.com/trikset/trikRuntime/wiki/%D0%A1%D0%B1%D0%BE%D1%80%D0%BA%D0%B0-trikRuntime).
+Example of ROS nodes working on TRIK is located on ros_node_example branch. Once you have cloned this branch, place ros_node_example folder at <your_path_to_trikRuntime>/trikRuntime/tests/ so the project could link with trikRuntime libs. TrikRuntime should be [built for ARM](https://github.com/trikset/trikRuntime/wiki/%D0%A1%D0%B1%D0%BE%D1%80%D0%BA%D0%B0-trikRuntime).
 
 The project contains "talker" and "listener" nodes from Beginner Level tutorials adapted for TRIK. "Talker" node runs on TRIK. It continuosly reads data from specified in talker.cpp encoder ("E4" by default) and publish it on a topic. "Listener" node runs on a PC or TRIK. It continuosly reads published information from this topic.
