@@ -2,31 +2,29 @@ This document was written in anticipation that you have installed [trikSDK](http
 
 First of all, before creating custom nodes you should read [Beginner Level tutorials](http://wiki.ros.org/ROS/Tutorials) from Core ROS Tutorials. We support catkin building tool in the project.
 
-Then, open /opt/ros/indigo/share/ros/rostoolchain.cmake (create this file if it doesnt exist) and replace it`s content with following lines:
+Then, open /opt/ros/indigo/share/ros/rostoolchain.cmake (create this file if it doesnt exist) and replace it`s content with following 
 
     set(CMAKE_CROSSCOMPILING true)
     set(CMAKE_SYSTEM_NAME Linux)
-    set(CMAKE_C_COMPILER /opt/trik-sdk/sysroots/i686-oesdk-linux/usr/bin/arm-oe-linux-gnueabi/arm-oe-linux-gnueabi-gcc)
-    set(CMAKE_CXX_COMPILER /opt/trik-sdk/sysroots/i686-oesdk-linux/usr/bin/arm-oe-linux-gnueabi/arm-oe-linux-gnueabi-g++)
     set(CMAKE_FIND_ROOT_PATH /opt/trik-sdk/sysroots/i686-oesdk-linux/usr/bin /opt/trik-sdk/sysroots/i686-oesdk-linux/usr/bin/arm-oe-linux-gnueabi $PATH)
-    set(CMAKE_FIND_ROOT_PATH /opt/trik-sdk/sysroots/arm926ejste-oe-linux-gnueabi)
-    set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM BOTH)
-    set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
-    set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
-    set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
-    set(CMAKE_PREFIX_PATH /opt/trik-sdk/sysroots/arm926ejste-oe-linux-gnueabi/opt/ros/indigo /opt/ros/indigo)
+    set(CMAKE_FIND_ROOT_PATH /opt/trik-sdk/sysroots/arm926ejse-oe-linux-gnueabi)
+    set(CMAKE_PREFIX_PATH /opt/trik-sdk/sysroots/arm926ejse-oe-linux-gnueabi/opt/ros/indigo /opt/ros/indigo)
     set(PYTHON_EXECUTABLE /usr/bin/python)
-    set(LD_LIBRARY_PATH /opt/trik-sdk/sysroots/arm926ejste-oe-linux-gnueabi/opt/ros/indigo/lib)
-    set(ROS_PACKAGE_PATH /opt/trik-sdk/sysroots/arm926ejste-oe-linux-gnueabi/opt/ros/indigo/share)
-    set(PATH /opt/trik-sdk/sysroots/arm926ejste-oe-linux-gnueabi/opt/ros/indigo/bin:${PATH})
+    set(LD_LIBRARY_PATH /opt/trik-sdk/sysroots/arm926ejse-oe-linux-gnueabi/opt/ros/indigo/lib:/opt/trik-sdk/sysroots/arm926ejse-oe-linux-gnueabi/usr/lib/:/opt/trik-sdk/sysroots/i686-oesdk-linux/usr/lib/)
+    set(LIBRARY_PATH /opt/trik-sdk/sysroots/arm926ejse-oe-linux-gnueabi/usr/lib/)
+    set(ROS_PACKAGE_PATH /opt/trik-sdk/sysroots/arm926ejse-oe-linux-gnueabi/opt/ros/indigo/share)
+    set(PATH /opt/trik-sdk/sysroots/arm926ejse-oe-linux-gnueabi/opt/ros/indigo/bin:/opt/trik-sdk/sysroots/arm926ejse-oe-linux-gnueabi/usr/lib:${PATH})
 
-Next, as cross commpiler looks for libraries in /home/builder/trik-distro/build/tmp-eglibc/sysroots/trikboard, you should create following nested folders and link two folders by these commands:
+Next, as cross compiler looks for libraries in /home/builder/trik-distro/build/tmp-eglibc/sysroots/trikboard, you should create following nested folders and link two folders by these commands:
 
     mkdir -p /home/builder/trik-distro/build/tmp-eglibc/sysroots
     ln -s /opt/trik-sdk/sysroots/arm926ejste-oe-linux-gnueabi /home/builder/trik-distro/build/tmp-eglibc/sysroots/trikboard
 
 To build a node for TRIK you need to use following command being in a project directory:
-`catkin_make -DCMAKE_TOOLCHAIN_FILE=/opt/ros/indigo/share/ros/rostoolchain.cmake`
+    source /opt/trik-sdk/environment-setup-arm926ejse-oe-linux-gnueabi
+    catkin_make -DCMAKE_TOOLCHAIN_FILE=/opt/ros/indigo/share/ros/rostoolchain.cmake
+
+Node: file `environment-setup-arm926ejse-oe-linux-gnueabi` may have another name in your SDK.
 
 Example of ROS nodes working on TRIK is located on ros_node_example branch. Once you have cloned this branch, place ros_node_example folder at <your_path_to_trikRuntime>/trikRuntime/tests/ so the project could link with trikRuntime libs. TrikRuntime should be [built for ARM](https://github.com/trikset/trikRuntime/wiki/%D0%A1%D0%B1%D0%BE%D1%80%D0%BA%D0%B0-trikRuntime).
 
