@@ -21,6 +21,7 @@ Next, as cross compiler looks for libraries in /home/builder/trik-distro/build/t
     ln -s /opt/trik-sdk/sysroots/arm926ejste-oe-linux-gnueabi /home/builder/trik-distro/build/tmp-eglibc/sysroots/trikboard
 
 To build a node for TRIK you need to use following command being in a project directory:
+
     source /opt/trik-sdk/environment-setup-arm926ejse-oe-linux-gnueabi
     catkin_make -DCMAKE_TOOLCHAIN_FILE=/opt/ros/indigo/share/ros/rostoolchain.cmake
 
