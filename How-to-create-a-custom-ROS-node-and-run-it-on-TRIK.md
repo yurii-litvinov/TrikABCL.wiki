@@ -6,7 +6,6 @@ Then, open /opt/ros/indigo/share/ros/rostoolchain.cmake (create this file if it 
 
     set(CMAKE_CROSSCOMPILING true)
     set(CMAKE_SYSTEM_NAME Linux)
-    set(CMAKE_FIND_ROOT_PATH /opt/trik-sdk/sysroots/i686-oesdk-linux/usr/bin /opt/trik-sdk/sysroots/i686-oesdk-linux/usr/bin/arm-oe-linux-gnueabi $PATH)
     set(CMAKE_FIND_ROOT_PATH /opt/trik-sdk/sysroots/arm926ejse-oe-linux-gnueabi)
     set(CMAKE_PREFIX_PATH /opt/trik-sdk/sysroots/arm926ejse-oe-linux-gnueabi/opt/ros/indigo /opt/ros/indigo)
     set(PYTHON_EXECUTABLE /usr/bin/python)
